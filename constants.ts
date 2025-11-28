@@ -1,0 +1,103 @@
+import { AgendaItem, TongueTwister, SpinOption, QuestionCategory } from './types';
+
+export const AGENDA_ITEMS: AgendaItem[] = [
+  {
+    title: "Thanksgiving Icebreaker",
+    description: "What are you grateful for? Two Truths, One Testimony.",
+    icon: "🙏"
+  },
+  {
+    title: "Game Session: UNO",
+    description: "Battle of the cards. Keep it holy, but play to win!",
+    icon: "🃏"
+  },
+  {
+    title: "Spin The Wheel",
+    description: "Q/A session with a twist.",
+    icon: "🎡"
+  },
+  {
+    title: "Tongue Twisters",
+    description: "Can you say it fast enough?",
+    icon: "🗣️"
+  },
+  {
+    title: "TBK Discussions",
+    description: "Club Jesus Growth & Future.",
+    icon: "💬"
+  },
+  {
+    title: "Vibes & Capture",
+    description: "Photos, videos, and closing prayer.",
+    icon: "📸"
+  }
+];
+
+export const TONGUE_TWISTERS: TongueTwister[] = [
+  {
+    id: 1,
+    text: "Brother Ben baked blessed bread for the Bible brunch, but the blessed bread baked by Brother Ben barely balanced before being brought to the banquet.",
+    difficulty: "Medium"
+  },
+  {
+    id: 2,
+    text: "Billy brought blessed Burger King burgers to the Bible study, boldly boasting that blessings baked by Brother Billy beat big bites by others.",
+    difficulty: "Hard"
+  },
+  {
+    id: 3,
+    text: "Praise Party Patty picked perfect purple plates, placed pious pies, and poured plenty of punch for playful people at the prayer picnic.",
+    difficulty: "Hard"
+  }
+];
+
+export const WHEEL_OPTIONS: SpinOption[] = [
+  { id: '1', label: 'Personal', color: '#3B82F6', type: 'static', category: 'personal' },   // Blue
+  { id: '2', label: 'Wildcard', color: '#8B5CF6', type: 'static', category: 'wildcard' },   // Purple
+  { id: '3', label: 'Action', color: '#EF4444', type: 'static', category: 'action' },       // Red
+  { id: '4', label: 'Spiritual', color: '#10B981', type: 'static', category: 'spiritual' }, // Green
+  { id: '5', label: 'AI Remix', color: '#F472B6', type: 'gemini' },                         // Pink
+  { id: '6', label: 'Deep Dive', color: '#F59E0B', type: 'static', category: 'personal' },  // Orange
+];
+
+export const SPIN_QUESTIONS: Record<QuestionCategory, string[]> = {
+  personal: [
+    "What’s one thing your friends love about you?",
+    "What’s one thing you really want to learn?",
+    "What’s an unusual talent you have?",
+    "What’s your comfort food?",
+    "What’s your biggest pet peeve?",
+    "Morning person or night owl?",
+    "What’s a nickname someone gave you?",
+    "One thing you are proud of this year?",
+    "Something you achieved recently?",
+    "Looks or personality?",
+    "What's your definition of a true friend?"
+  ],
+  wildcard: [
+    "Swap seats with someone right now.",
+    "Pick someone else to answer for you.",
+    "Everyone points at someone—whoever gets the most fingers must answer another question.",
+    "Freestyle a 5-second praise beat.",
+    "Group picks the category for your next question."
+  ],
+  action: [
+    "Say a compliment to the person on your right.",
+    "Mention one thing you genuinely appreciate about Club Jesus.",
+    "Call out three things you see in the room starting with the letter 'B'."
+  ],
+  spiritual: [
+    "A scripture that has been speaking to you lately.",
+    "Something God taught you recently.",
+    "A prayer God answered for you this year.",
+    "A moment you felt God’s peace strongly.",
+    "A song that has been blessing you lately."
+  ]
+};
+
+export const DISCUSSION_PROMPTS = [
+  "How can Club Jesus grow stronger spiritually + socially?",
+  "What events or activities should we do more of?",
+  "How can we better support each other outside of meetups?",
+  "What is one vision you have for TBK this year?"
+];
