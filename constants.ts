@@ -62,7 +62,7 @@ export const WHEEL_OPTIONS: SpinOption[] = [
 
 export const SPIN_QUESTIONS: Record<QuestionCategory, string[]> = {
   personal: [
-    "What’s one thing your friends love about you?",
+      "What’s one thing your friends love about you?",
     "What’s one thing you really want to learn?",
     "What’s an unusual talent you have?",
     "What’s your comfort food?",
@@ -70,16 +70,27 @@ export const SPIN_QUESTIONS: Record<QuestionCategory, string[]> = {
     "Morning person or night owl?",
     "What’s a nickname someone gave you?",
     "One thing you are proud of this year?",
-    "Something you achieved recently?",
     "Looks or personality?",
-    "What's your definition of a true friend?"
+    "Beauty or intelligence?",
+    "What's your definition of a true friend?",
+    "What’s something small that instantly improves your mood?",
+    "What does a good week look like for you?",
+    "What kind of friendships do you value most?",
+    "Are you more spontaneous or a planner?",
+    "Would you rather have a deep one-on-one conversation or a fun group hangout?",
+   " What are some of your strengths and weaknesses?",
+   "what your ideal date?",
+   "silver, gold or diamond?",
+    
+
+
   ],
   wildcard: [
-    "Swap seats with someone right now.",
-    "Pick someone else to answer for you.",
-    "Everyone points at someone—whoever gets the most fingers must answer another question.",
+    "Swap seats right now.",
+    "Ask me any question",
+    "Guess my favourite colour",
     "Freestyle a 5-second praise beat.",
-    "Group picks the category for your next question."
+    
   ],
   action: [
     "Say a compliment to the person on your right.",
@@ -91,7 +102,9 @@ export const SPIN_QUESTIONS: Record<QuestionCategory, string[]> = {
     "Something God taught you recently.",
     "A prayer God answered for you this year.",
     "A moment you felt God’s peace strongly.",
-    "A song that has been blessing you lately."
+    "A song that has been blessing you lately.",
+      "What helps you feel grounded when life gets busy?",
+    "What does peace look like to you right now?"
   ]
 };
 
