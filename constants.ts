@@ -89,13 +89,17 @@ export const SPIN_QUESTIONS: Record<QuestionCategory, string[]> = {
     "Swap seats right now.",
     "Ask me any question",
     "Guess my favourite colour",
-    "Freestyle a 5-second praise beat.",
+    "Freestyle any song you like",
+    
     
   ],
   action: [
-    "Say a compliment to the person on your right.",
+    "Say a compliment",
     "Mention one thing you genuinely appreciate about me.",
-    "Call out three things you see in the room starting with the letter 'B'."
+    "Call out three things you see in the room starting with the letter 'B'.",
+    "Three books of the Bible starting with E",
+    "Mention three countries starting with C",
+    "You will be given a word to spell"
   ],
   spiritual: [
     "A scripture that has been speaking to you lately.",
