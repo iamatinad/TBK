@@ -3,7 +3,6 @@ import { WHEEL_OPTIONS, SPIN_QUESTIONS } from '../constants';
 import { SpinOption } from '../types';
 import { Loader2, Sparkles, User, Shuffle, Zap, Heart } from 'lucide-react';
 
-// ...imports remain the same
 export const SpinWheel: React.FC = () => {
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
@@ -24,17 +23,16 @@ export const SpinWheel: React.FC = () => {
     return a;
   };
 
+  // Build spin pool with slight bias to "personal" but equal for other categories
   const buildSpinPool = (): string[] => {
     const pool: string[] = [];
+    const allCategories = WHEEL_OPTIONS.map(o => o.category).filter(Boolean) as string[];
 
-    // Bias: personal + deep dive appear twice
-    pool.push('personal', 'personal', 'deep dive', 'deep dive');
-
-    // Other categories appear once
-    const otherCategories = WHEEL_OPTIONS
-      .map(o => o.category)
-      .filter((c): c is string => !!c && c !== 'personal' && c !== 'deep dive');
-    pool.push(...otherCategories);
+    // Give "personal" one extra chance
+    allCategories.forEach(cat => {
+      pool.push(cat);
+      if (cat === 'personal') pool.push(cat); // slight bias
+    });
 
     return shuffleArray(pool);
   };
@@ -46,9 +44,7 @@ export const SpinWheel: React.FC = () => {
     setResult(null);
     setQuestionContent('');
 
-    if (spinPool.length === 0) {
-      setSpinPool(buildSpinPool());
-    }
+    if (spinPool.length === 0) setSpinPool(buildSpinPool());
 
     const randomOffset = Math.floor(Math.random() * 360);
     setRotation(prev => prev + 1800 + randomOffset);
@@ -60,19 +56,19 @@ export const SpinWheel: React.FC = () => {
   };
 
   const calculateResult = () => {
-    // Pop the next category from the pool
     const nextCategory = spinPool[0];
     setSpinPool(prev => prev.slice(1));
 
-    // Pick wheel option matching category
-    let selectedOption = WHEEL_OPTIONS.find(o => 
-      (nextCategory === 'deep dive' ? o.category === 'personal' : o.category === nextCategory)
+    // Match "deep dive" to "personal"
+    const selectedOption = WHEEL_OPTIONS.find(o =>
+      nextCategory === 'deep dive' ? o.category === 'personal' : o.category === nextCategory
     ) || WHEEL_OPTIONS[0];
 
     setResult(selectedOption);
 
+    // Special cases
     if (selectedOption.type === 'gemini') {
-      setQuestionContent("AI Remix: Make up your own question!");
+      setQuestionContent("Make up your own question!");
       return;
     }
 
