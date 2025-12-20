@@ -94,7 +94,7 @@ export const SPIN_QUESTIONS: Record<QuestionCategory, string[]> = {
   ],
   action: [
     "Say a compliment to the person on your right.",
-    "Mention one thing you genuinely appreciate about Club Jesus.",
+    "Mention one thing you genuinely appreciate about me.",
     "Call out three things you see in the room starting with the letter 'B'."
   ],
   spiritual: [
